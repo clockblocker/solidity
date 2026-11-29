@@ -25,8 +25,10 @@
 #include <libsolutil/CommonData.h>
 
 #include <boost/algorithm/string.hpp>
+#include <rfl/json.hpp>
 
 #include <sstream>
+#include <vector>
 
 namespace solidity::util
 {
@@ -182,4 +184,23 @@ std::optional<Json> jsonValueByPath(Json const& _node, std::string_view _jsonPat
 	return jsonValueByPath(_node[memberName], _jsonPath.substr(memberName.size() + 1));
 }
 
+bool reflectCppJsonSmokeRoundTrip()
+{
+	struct SolutilSmokePayload
+	{
+		std::string compiler;
+		int evm_version{};
+		std::vector<std::string> flags;
+	};
+
+	SolutilSmokePayload const original{"solc", 23, {"pedantic", "conversion"}};
+	std::string const encoded = rfl::json::write(original);
+	auto const decoded = rfl::json::read<SolutilSmokePayload>(encoded);
+	return decoded.has_value()
+		&& decoded.value().compiler == original.compiler
+		&& decoded.value().evm_version == original.evm_version
+		&& decoded.value().flags == original.flags;
+}
+
 } // namespace solidity::util
+

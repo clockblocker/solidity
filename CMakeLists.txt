@@ -86,6 +86,14 @@ endif()
 # Figure out what compiler and system are we using
 include(EthCompilerSettings)
 
+include(FetchContent)
+FetchContent_Declare(
+	reflectcpp
+	GIT_REPOSITORY https://github.com/clockblocker/reflect-cpp.git
+	GIT_TAG upstream-queue-for-build-cmake
+)
+FetchContent_MakeAvailable(reflectcpp)
+
 # Include utils
 include(EthUtils)
 

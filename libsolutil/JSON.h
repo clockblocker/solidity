@@ -94,6 +94,8 @@ std::optional<Json> jsonValueByPath(Json const& _node, std::string_view _jsonPat
 
 std::string removeNlohmannInternalErrorIdentifier(std::string const& _input);
 
+bool reflectCppJsonSmokeRoundTrip();
+
 namespace detail
 {
 
